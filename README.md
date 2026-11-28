@@ -1,0 +1,2 @@
+# 20236743_이지민_3Dmotiondata
+assignment02
