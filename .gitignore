@@ -11,3 +11,7 @@ final_project/data/output/
 # Python cache
 __pycache__/
 *.pyc
+
+# Rebuilt by p1_2, and editor settings (week 14 upload rules)
+final_project/data/processed/
+.vscode/
