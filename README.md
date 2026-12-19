@@ -82,18 +82,23 @@ p4가 하는 일:
 ### 학습/검증 데이터: YouTube Shorts 15개 (클래스당 5개)
 URL은 `scripts/p1_create_raw_keypoints.py`의 `url_list`에 있습니다.
 
-| 클래스 | 영상 (YouTube 제목) | 발 든 창 수 |
-|---|---|---|
-| front_kick | 태권도 기본 발차기 앞차기 편 / 품새선수단 앞차기 / 유연성 진짜 끝판왕 태권도 앞차기 / 꽃미녀가 알려주는 30초만에 앞차기 1자 차기 / 한국체대 꿈나무 태권도 품새팀 앞차기 | 24 / 13 / 32 / 55 / 7 |
-| roundhouse_kick | Roundhouse kick (#ts) / 돌려차기💥🔥 / 돌려차기🔥🔥 / 태극 6장 돌려차기연습 / 뒤돌려차기 회축 | 21 / 17 / 9 / 11 / 4 |
-| side_kick | 하늘옆차기 / 200도 옆차기 / TBT, Side Kick / 태백품새옆차기 / 강하고 낮게 차는 옆차기 | 15 / 4 / 2 / 20 / 6 |
-
-**출처 채널** (YouTube)
-| 클래스 | 영상 ID와 채널 |
-|---|---|
-| front_kick | uPqFLEKxEgI 기본 앞차기 (Mirme Jaguar), jZCnt0ySNu0 품새선수단 (한울효태권도), yrPtfeECYsk 유연성 끝판왕 (국가대표 메카태권도), pCMl7d_QHx4 30초 앞차기 (호랑이체육관), lcnBya481A0 한국체대 품새팀 (탄현 한국체대꿈나무태권도 품새선수단) |
-| roundhouse_kick | mUNVY56Rbr8 Roundhouse kick (ts_park coach), 4jieqKRz7rk · rVPD5iIg1PY 돌려차기 2개 (마스터팍 l Master PARK), sSOXiFPOKLA 태극 6장 (한울효태권도), uyCFFx91bAc 뒤돌려차기 회축 (김성환) |
-| side_kick | 2oNoWiAXGiY 하늘옆차기 (미르메 TV), tN0mGDTnxZw 200도 옆차기 (Korean Taekwondo), H_yHmtCza0E TBT Side Kick (Do With Martial Arts), 52_LY0jbPkk 태백품새 옆차기 (영웅품새선수단), Xa_Ug5aI4lE 강하고 낮게 옆차기 (품고 PoomGO) |
+| 클래스 | 영상 (YouTube 제목, 누르면 영상으로 이동) | 채널 | 발 든 창 수 |
+|---|---|---|---|
+| front_kick | [태권도 기본 발차기 앞차기 편!](https://www.youtube.com/shorts/uPqFLEKxEgI) | Mirme Jaguar | 24 |
+| front_kick | [품새선수단 앞차기](https://www.youtube.com/shorts/jZCnt0ySNu0) | 한울효태권도 | 13 |
+| front_kick | [유연성 진짜 끝판왕 태권도 앞차기](https://www.youtube.com/shorts/yrPtfeECYsk) | 국가대표 메카태권도 | 32 |
+| front_kick | [꽃미녀가 알려주는 30초만에 앞차기 1자 차기](https://www.youtube.com/shorts/pCMl7d_QHx4) | 호랑이체육관 | 55 |
+| front_kick | [한국체대 꿈나무 태권도 품새팀 앞차기](https://www.youtube.com/shorts/lcnBya481A0) | 탄현 한국체대꿈나무태권도 품새선수단 | 7 |
+| roundhouse_kick | [Roundhouse kick](https://www.youtube.com/shorts/mUNVY56Rbr8) | ts_park coach | 21 |
+| roundhouse_kick | [돌려차기💥🔥](https://www.youtube.com/shorts/rVPD5iIg1PY) | 마스터팍 l Master PARK | 17 |
+| roundhouse_kick | [돌려차기🔥🔥](https://www.youtube.com/shorts/4jieqKRz7rk) | 마스터팍 l Master PARK | 9 |
+| roundhouse_kick | [태극 6장 돌려차기연습](https://www.youtube.com/shorts/sSOXiFPOKLA) | 한울효태권도 | 11 |
+| roundhouse_kick | [뒤돌려차기 회축 태권도 발차기 진회축](https://www.youtube.com/shorts/uyCFFx91bAc) | 김성환 | 4 |
+| side_kick | [하늘옆차기](https://www.youtube.com/shorts/2oNoWiAXGiY) | 미르메 TV | 15 |
+| side_kick | [200도 옆차기](https://www.youtube.com/shorts/tN0mGDTnxZw) | Korean Taekwondo | 4 |
+| side_kick | [TBT, Side Kick, 옆차기 격파](https://www.youtube.com/shorts/H_yHmtCza0E) | Do With Martial Arts | 2 |
+| side_kick | [태백품새옆차기🔥🔥](https://www.youtube.com/shorts/52_LY0jbPkk) | 영웅품새선수단 | 20 |
+| side_kick | [강하고 낮게 차는 옆차기](https://www.youtube.com/shorts/Xa_Ug5aI4lE) | 품고 PoomGO | 6 |
 
 - 창: 30프레임, stride 15. 입력 크기는 (30, 99)입니다.
 - 전체 창 363개 중 발을 든 창 240개를 사용했습니다.
@@ -114,7 +119,7 @@ URL은 `scripts/p1_create_raw_keypoints.py`의 `url_list`에 있습니다.
 - 학습 URL 15개와 겹치지 않습니다.
 - 직접 촬영 영상 2개는 학습 영상과 사람, 장소, 촬영 세션이 모두 다릅니다.
 - YouTube 테스트 영상 3개(기본 발차기 앞차기 훈련, 태권도 돌려차기 한 방!, 돌려차기 쉽게 배우기!)는 학습 영상 15개와 채널이 모두 다릅니다.
-- **예외:** YouTube 옆차기 '고려 거듭옆차기 훈련'은 학습 돌려차기 영상 mUNVY56Rbr8(`Roundhouse_kick #ts`)과 **같은 채널(ts_park coach)**입니다. 같은 도장일 가능성이 있어 장소 면에서 완전히 독립적이지 않습니다. 모델은 이 영상을 돌려차기로 예측했습니다(6장 실패 원인 참고).
+- **예외:** YouTube 옆차기 '고려 거듭옆차기 훈련'은 학습 돌려차기 영상 'Roundhouse kick'과 **같은 채널(ts_park coach)**입니다. 같은 도장일 가능성이 있어 장소 면에서 완전히 독립적이지 않습니다. 모델은 이 영상을 돌려차기로 예측했습니다(6장 실패 원인 참고).
 
 **영상 파일은 레포에 올리지 않았습니다**(`.gitignore`). 대신 키포인트를 넣었습니다.
 - 학습: `data/raw_keypoints/`
