@@ -213,8 +213,3 @@ final_project/
 │  └─ dataset/                     # p2 출력 (X/y_train, X/y_val, labels.json, windows.npz, videos.json)
 └─ results/                        # 실험·테스트 결과 (혼동 행렬, json, report)
 ```
-
-## 8. 사용한 수업 내용
-- 9~10주차: RNN/LSTM (E5)
-- 12주차: MLP 베이스라인, 귀납 편향과 데이터 양 (E4, E5 해석)
-- 14주차: 혼동 행렬, classification report, macro F1로 평가
