@@ -102,9 +102,9 @@ URL은 `scripts/p1_create_raw_keypoints.py`의 `url_list`에 있습니다.
 ### 테스트 데이터 (학습·검증에 쓰지 않음)
 | 클래스 | 직접 촬영 | YouTube |
 |---|---|---|
-| front_kick | `태권도_앞차기1.mp4` | Psnh8ok9oMc (tj_na coach) |
-| side_kick | `태권도_옆차기1.mp4` | JQVJLFRtoY0 (ts_park coach) |
-| roundhouse_kick | (없음) | 4GOuk_QSC28 (태권SHIN킥), GFLzacfEmpM (성주TV) |
+| front_kick | `태권도_앞차기1.mp4` | [기본 발차기 앞차기 훈련](https://www.youtube.com/shorts/Psnh8ok9oMc) (tj_na coach) |
+| side_kick | `태권도_옆차기1.mp4` | [고려 거듭옆차기 훈련](https://www.youtube.com/shorts/JQVJLFRtoY0) (ts_park coach) |
+| roundhouse_kick | (없음) | [태권도 돌려차기 한 방!](https://www.youtube.com/shorts/4GOuk_QSC28) (태권SHIN킥), [돌려차기 쉽게 배우기!](https://www.youtube.com/shorts/GFLzacfEmpM) (성주TV) |
 
 **직접 촬영 영상만으로는 부족해서 YouTube 영상을 함께 썼습니다.**
 - 돌려차기는 직접 찍은 영상이 없습니다.
@@ -113,8 +113,8 @@ URL은 `scripts/p1_create_raw_keypoints.py`의 `url_list`에 있습니다.
 **YouTube 테스트 영상이 학습 데이터와 독립적인 근거**
 - 학습 URL 15개와 겹치지 않습니다.
 - 직접 촬영 영상 2개는 학습 영상과 사람, 장소, 촬영 세션이 모두 다릅니다.
-- YouTube 테스트 영상 3개(Psnh8ok9oMc, 4GOuk_QSC28, GFLzacfEmpM)는 학습 영상 15개와 채널이 모두 다릅니다.
-- **예외:** YouTube 옆차기 JQVJLFRtoY0는 학습 돌려차기 영상 mUNVY56Rbr8(`Roundhouse_kick #ts`)과 **같은 채널(ts_park coach)**입니다. 같은 도장일 가능성이 있어 장소 면에서 완전히 독립적이지 않습니다. 모델은 이 영상을 돌려차기로 예측했습니다(6장 실패 원인 참고).
+- YouTube 테스트 영상 3개(기본 발차기 앞차기 훈련, 태권도 돌려차기 한 방!, 돌려차기 쉽게 배우기!)는 학습 영상 15개와 채널이 모두 다릅니다.
+- **예외:** YouTube 옆차기 '고려 거듭옆차기 훈련'은 학습 돌려차기 영상 mUNVY56Rbr8(`Roundhouse_kick #ts`)과 **같은 채널(ts_park coach)**입니다. 같은 도장일 가능성이 있어 장소 면에서 완전히 독립적이지 않습니다. 모델은 이 영상을 돌려차기로 예측했습니다(6장 실패 원인 참고).
 
 **영상 파일은 레포에 올리지 않았습니다**(`.gitignore`). 대신 키포인트를 넣었습니다.
 - 학습: `data/raw_keypoints/`
@@ -174,21 +174,21 @@ E5(LSTM)는 돌려차기 F1을 0.661에서 0.814로 크게 올렸지만, 분할 
 
 | 영상 | 정답 | 예측 | 확신도 |
 |---|---|---|---|
-| YouTube Psnh8ok9oMc | front_kick | front_kick ✅ | 0.99 |
-| 직접 촬영 앞차기1 | front_kick | front_kick ✅ | 0.94 |
-| YouTube 4GOuk_QSC28 | roundhouse_kick | front_kick ❌ | 0.93 |
-| YouTube GFLzacfEmpM | roundhouse_kick | front_kick ❌ | 0.45 |
-| YouTube JQVJLFRtoY0 | side_kick | roundhouse_kick ❌ | 0.91 |
-| 직접 촬영 옆차기1 | side_kick | roundhouse_kick ❌ | 0.66 |
+| 기본 발차기 앞차기 훈련 | front_kick | front_kick ✅ | 0.99 |
+| 태권도_앞차기1 | front_kick | front_kick ✅ | 0.94 |
+| 태권도 돌려차기 한 방! | roundhouse_kick | front_kick ❌ | 0.93 |
+| 돌려차기 쉽게 배우기! | roundhouse_kick | front_kick ❌ | 0.45 |
+| 고려 거듭옆차기 훈련 | side_kick | roundhouse_kick ❌ | 0.91 |
+| 태권도_옆차기1 | side_kick | roundhouse_kick ❌ | 0.66 |
 
 - **영상 정확도 0.333 (2/6)**, 발 든 창 정확도 0.188 (80개 중)
 - 검증(0.779)보다 크게 낮습니다. 새로운 사람, 카메라 각도, 동작 스타일에는 일반화되지 않았습니다.
 
 **실패 원인** (데모 영상에서 틀린 장면을 직접 확인)
-- **4GOuk_QSC28:** 정면에서 카메라 쪽으로 찹니다. 돌려차기의 도는 궤적이 안 보여 앞차기로 예측했습니다. 검증에서 가장 많이 헷갈린 쌍과 같습니다.
-- **GFLzacfEmpM:** 동작을 단계별로 나눠 설명하는 강의 영상입니다. 학습 데이터에 없는 동작입니다.
-- **JQVJLFRtoY0:** 차는 동작이 아니라 다리를 높이 든 채 버티는 스트레칭이고, 여러 명이 나옵니다. 또 학습 돌려차기 영상 하나와 같은 채널(같은 도장으로 보임)입니다. 모델은 키포인트만 보므로 배경을 쓰지는 않지만, 비슷한 촬영 각도와 연습 방식(봉을 잡고 다리를 높이 드는 자세)을 돌려차기와 연결했을 가능성이 있습니다.
-- **직접 촬영 옆차기1:** 무릎을 접고 몸을 돌려 낮게 차는 옆차기입니다. 학습한 옆차기(높고 곧게 뻗는 품새·시범 동작)와 달라 돌려차기로 예측했습니다.
+- **태권도 돌려차기 한 방!:** 정면에서 카메라 쪽으로 찹니다. 돌려차기의 도는 궤적이 안 보여 앞차기로 예측했습니다. 검증에서 가장 많이 헷갈린 쌍과 같습니다.
+- **돌려차기 쉽게 배우기!:** 동작을 단계별로 나눠 설명하는 강의 영상입니다. 학습 데이터에 없는 동작입니다.
+- **고려 거듭옆차기 훈련:** 차는 동작이 아니라 다리를 높이 든 채 버티는 스트레칭이고, 여러 명이 나옵니다. 또 학습 돌려차기 영상 하나와 같은 채널(같은 도장으로 보임)입니다. 모델은 키포인트만 보므로 배경을 쓰지는 않지만, 비슷한 촬영 각도와 연습 방식(봉을 잡고 다리를 높이 드는 자세)을 돌려차기와 연결했을 가능성이 있습니다.
+- **태권도_옆차기1:** 무릎을 접고 몸을 돌려 낮게 차는 옆차기입니다. 학습한 옆차기(높고 곧게 뻗는 품새·시범 동작)와 달라 돌려차기로 예측했습니다.
 
 **개선 방안**
 - 클래스마다 여러 각도와 여러 사람의 영상을 추가합니다.
