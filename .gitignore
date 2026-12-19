@@ -1,0 +1,13 @@
+# Videos are not uploaded (Final Guide: no video files in the repository)
+*.mp4
+*.mov
+*.avi
+final_project/data/raw_videos/
+final_project/data/test_videos/
+
+# Demo videos and Unity CSVs made by p4 (can be recreated)
+final_project/data/output/
+
+# Python cache
+__pycache__/
+*.pyc

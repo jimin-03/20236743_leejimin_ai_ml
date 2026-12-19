@@ -1,0 +1,12 @@
+# Python 3.9 (tested with 3.9.25, CPU)
+torch==2.8.0
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.6.1
+matplotlib==3.9.4
+mediapipe==0.10.21
+opencv-contrib-python==4.11.0.86
+protobuf==4.25.9
+pytubefix==11.2.1
+tqdm==4.70.1
+viser==1.1.1

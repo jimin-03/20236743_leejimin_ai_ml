@@ -1,0 +1,12 @@
+Test window accuracy: 0.188 (80 kick windows)
+Test video accuracy : 0.333 (6 videos)
+
+                 precision    recall  f1-score   support
+
+     front_kick      0.412     1.000     0.583        14
+roundhouse_kick      0.000     0.000     0.000        35
+      side_kick      0.062     0.032     0.043        31
+
+       accuracy                          0.188        80
+      macro avg      0.158     0.344     0.209        80
+   weighted avg      0.096     0.188     0.119        80
